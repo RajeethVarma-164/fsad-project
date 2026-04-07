@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Website</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Travel<span>.</span></div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="services.html" >Services</a></li>
+          <li><a href="packages.html" >Packages</a></li>
+          <li><a href="gallery.html" >Gallery</a></li>
+          <li><a href="contact.html" >Contact</a></li>
+          <li><a href="history.html" >History</a></li>
+        </ul>
+        <div class="menu-btn" id="menuBtn">&#9776;</div>
+      </nav>
+    </div>
+  </header>
+
+
+  <section class="hero-slider" id="home">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80')">
+      <div class="container">
+        <div class="hero-content">
+          <h3>Adventure Awaits</h3>
+          <h1>Explore The World With Us</h1>
+          <p>
+            Discover beautiful destinations, plan unforgettable journeys,
+            and enjoy the best travel packages made just for you.
+          </p>
+          <a href="packages.html" class="btn">Discover More</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=1600&q=80')">
+      <div class="container">
+        <div class="hero-content">
+          <h3>Travel Smart</h3>
+          <h1>Plan Your Dream Vacation</h1>
+          <p>Choose the best destinations, services, and holiday deals for an unforgettable travel experience.</p>
+          <a href="services.html" class="btn">View Services</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80')">
+      <div class="container">
+        <div class="hero-content">
+          <h3>Enjoy Every Journey</h3>
+          <h1>Book Trips With Comfort</h1>
+          <p>From hotels to world tours, we offer everything you need to travel safely and happily.</p>
+          <a href="contact.html" class="btn">Contact Us</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slider-dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </section>
+
+  <section class="booking">
+    <div class="container">
+      <form class="booking-form" onsubmit="event.preventDefault(); handleMainBooking();">
+        <div class="box">
+          <label>Destination</label>
+          <select id="destination">
+            <optgroup label="India">
+              <option>Goa</option>
+              <option>Manali</option>
+              <option>Shimla</option>
+              <option>Kashmir</option>
+              <option>Ooty</option>
+              <option>Munnar</option>
+              <option>Kerala</option>
+              <option>Hyderabad</option>
+              <option>Bangalore</option>
+              <option>Chennai</option>
+              <option>Mumbai</option>
+              <option>Delhi</option>
+              <option>Jaipur</option>
+              <option>Agra</option>
+              <option>Varanasi</option>
+              <option>Darjeeling</option>
+              <option>Andaman</option>
+              <option>Lakshadweep</option>
+            </optgroup>
+            <optgroup label="International">
+              <option>Paris</option>
+              <option>London</option>
+              <option>Dubai</option>
+              <option>Bali</option>
+              <option>Maldives</option>
+              <option>Singapore</option>
+              <option>Thailand</option>
+              <option>Switzerland</option>
+              <option>Italy</option>
+              <option>New York</option>
+              <option>Los Angeles</option>
+              <option>Tokyo</option>
+              <option>Seoul</option>
+              <option>Malaysia</option>
+              <option>Indonesia</option>
+              <option>Vietnam</option>
+              <option>Turkey</option>
+              <option>Greece</option>
+              <option>Australia</option>
+              <option>Canada</option>
+              <option>Germany</option>
+              <option>Spain</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="box">
+          <label>Check In</label>
+          <input type="date" id="checkin" />
+        </div>
+
+        <div class="box">
+          <label>Check Out</label>
+          <input type="date" id="checkout" />
+        </div>
+
+        <div class="box">
+          <label>Guests</label>
+          <input type="number" id="guests" placeholder="2" min="1" />
+        </div>
+
+        <button class="btn" type="submit">Book Now</button>
+      </form>
+    </div>
+  </section>
+
+
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeBookingModal()">&times;</span>
+      <h2>Complete Your Booking</h2>
+      <p>Enter your details to confirm this booking.</p>
+      <form class="modal-form" id="bookingModalForm">
+        <input type="hidden" id="bookingItemType">
+        <input type="hidden" id="bookingItemName">
+        <input type="hidden" id="bookingItemPrice">
+        <input type="hidden" id="bookingItemDate">
+
+        <input type="text" id="customerName" placeholder="Your Name">
+        <input type="tel" id="customerPhone" placeholder="Phone Number">
+        <input type="email" id="customerEmail" placeholder="Email Address">
+
+        <button class="btn" type="submit">Confirm Booking</button>
+        <div class="success-note" id="successNote"></div>
+      </form>
+    </div>
+  </div>
+
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Travel Website | Designed for your project demo</p>
+    </div>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>

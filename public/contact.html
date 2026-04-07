@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Travel<span>.</span></div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" >Home</a></li>
+          <li><a href="services.html" >Services</a></li>
+          <li><a href="packages.html" >Packages</a></li>
+          <li><a href="gallery.html" >Gallery</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+          <li><a href="history.html" >History</a></li>
+        </ul>
+        <div class="menu-btn" id="menuBtn">&#9776;</div>
+      </nav>
+    </div>
+  </header>
+
+
+  <section class="section page-header" id="contact" style="background:#fafafa;">
+    <div class="container">
+      <div class="title">
+        <h2>Contact Us</h2>
+        <p>Have questions or want to plan your next trip? Send us a message.</p>
+      </div>
+
+      <div class="contact-wrap">
+        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80" alt="travel">
+        <form class="contact-form" id="contactForm" onsubmit="event.preventDefault(); sendContactMessage();">
+          <input type="text" id="contactName" placeholder="Your Name" />
+          <input type="email" id="contactEmail" placeholder="Your Email" />
+          <input type="text" id="contactSubject" placeholder="Subject" />
+          <textarea id="contactMessage" placeholder="Your Message"></textarea>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Travel Website | Designed for your project demo</p>
+    </div>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
